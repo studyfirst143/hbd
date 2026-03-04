@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nels 💛</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#000,#1a1a1a);
+    color: gold;
+    text-align:center;
+}
+
+/* GENERAL CONTAINER */
+.container{
+    width:100%;
+    min-height:100vh;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* IMAGE STYLE */
+img{
+    width:100%;
+    max-width:400px;
+    height:auto;
+    border-radius:20px;
+    box-shadow:0 0 30px gold;
+    margin-top:20px;
+}
+
+/* SLIDER IMAGE FIX (TOP POSITION) */
+#sliderImage{
+    margin-top:40px;
+}
+
+/* HIDDEN */
+.hidden{
+    display:none;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:gold;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ffd700;
+    transform:scale(1.05);
+}
+
+.tap-text{
+    margin-top:15px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    0%{opacity:1}
+    50%{opacity:0.3}
+    100%{opacity:1}
+}
+
+.fade-in{
+    animation:fade 0.8s ease forwards;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:scale(0.9);}
+    to{opacity:1; transform:scale(1);}
+}
+
+/* Glitter Canvas */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+
+/* MOBILE FIX */
+@media(max-width:600px){
+
+    img{
+        max-width:280px;
+    }
+
+    h2{
+        font-size:14px;
+        line-height:1.4;
+        padding:10px;
+    }
+
+    button{
+        padding:8px 18px;
+        font-size:12px;
+    }
+
+    .tap-text{
+        font-size:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- GIFT SECTION -->
+    <div id="giftSection">
+        <img src="img/giftimage.avif" id="giftImage">
+        <div class="tap-text">
+            🎁 Tap to Open (I TAP MO ANG BOX AT NANG IYONG MAKITA ANG PINAKA POGING SURPRISE) 🎁
+        </div>
+    </div>
+
+    <!-- JUDE PRANK SECTION -->
+    <div id="judeSection" class="hidden">
+        <img src="img/judeimage.jpg">
+        <h2>
+            Oh diba mala Paulo Avelino, joke! joke! joke! HAHAHHAHAH  
+            Iclick mo nalang yung next 😆
+        </h2>
+        <button onclick="showSlider()">Next 💛</button>
+    </div>
+
+    <!-- SLIDER SECTION -->
+    <div id="sliderSection" class="hidden">
+        <canvas id="glitter"></canvas>
+        <img id="sliderImage">
+        <h2 id="message"></h2>
+        <div>
+            <button onclick="prevImage()">Previous</button>
+            <button onclick="nextImage()">Next</button>
+        </div>
+    </div>
+
+    <audio id="bdaySong">
+        <source src="img/hbdsong.m4a" type="audio/mp4">
+    </audio>
+
+</div>
+
+<script>
+
+// Sections
+const giftSection = document.getElementById("giftSection");
+const judeSection = document.getElementById("judeSection");
+const sliderSection = document.getElementById("sliderSection");
+
+const sliderImage = document.getElementById("sliderImage");
+const message = document.getElementById("message");
+const song = document.getElementById("bdaySong");
+
+// Images & Messages
+const images = [
+    "img/prettynels.jpg",
+    "img/beautynels.jpg",
+    "img/brownels.jpg",
+    "img/meandnels.jpg"
+];
+
+const messages = [
+"Happy Birthday My Friend 💛 Sana magustuhan mo tong web based greetings ko. HEY WAZUP BRO! Parang kailan lang madalas pa tayong sabay sa pag-uwi at nagkikita sa library iwan koba! siguro co-incidence. Pero Kung coincidence man yun, ikaw ang pinakamagandang coincidence  na dumating sa buhay ko ✨",
+
+"Ang ganda mo lalo ngayon, parang mas kumikinang ka pa sa gold. Kaya sana palagi kang naka-smile kasi ang ganda mo kapag nakangiti ka, Pasensya kana nahanap ko yung isa mong fb dun ako nanguha ng pic ahahaha ✨",
+
+"Your smile is my favorite view in the world Palagi kang mag-iingat kung nasaan ka man. 🌎💛  ",
+
+"Alam kong hindi ako perpektong kaibigan, pero lahat ng pinakita ko sayo totoo yun. hindi ko man masabi sayo to na isa ako sa pinaka maswerteng lalake sa mundo dahil ikaw ang naging kaibigan ko, Yung Kaibigan na mas excited pa sa birthday ko. Yung kaibigan na kakawayan ka agad at tumatalon-talon pa na parang ewan,(pero ang cute mo dun) at yung kaibigan na palaging nanjan at naniniwalang kaya ko yan  sa tuwing pinanghihinaan na ako, At Ikaw ang kaibigan na yub nels, salamat sa lahat sa pagpaparamdam mo na may saysay at pag-asa pa ang buhay kong ito, Kaya naman Happy Birthday ulit my semicolon; IKAW ANG MANANATILING VALUE SA TINATAGO KONG VARIABLE NA NAKA-CONSTANT 💖🎉"
+];
+
+let current = 0;
+
+// Gift Click
+document.getElementById("giftImage").addEventListener("click",()=>{
+    giftSection.classList.add("hidden");
+    judeSection.classList.remove("hidden");
+    judeSection.classList.add("fade-in");
+});
+
+// Show Slider
+function showSlider(){
+    judeSection.classList.add("hidden");
+    sliderSection.classList.remove("hidden");
+    sliderSection.classList.add("fade-in");
+    song.play();
+    updateSlide();
+    startGlitter();
+}
+
+// Update Slide
+function updateSlide(){
+    sliderImage.src = images[current];
+    message.textContent = messages[current];
+}
+
+// Next
+function nextImage(){
+    current++;
+    if(current >= images.length){
+        current = 0;
+    }
+    updateSlide();
+}
+
+// Previous
+function prevImage(){
+    current--;
+    if(current < 0){
+        current = images.length - 1;
+    }
+    updateSlide();
+}
+
+// Glitter Effect
+function startGlitter(){
+    const canvas = document.getElementById("glitter");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    for(let i=0;i<100;i++){
+        particles.push({
+            x:Math.random()*canvas.width,
+            y:Math.random()*canvas.height,
+            r:Math.random()*3+1,
+            d:Math.random()*1
+        });
+    }
+
+    function draw(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle="gold";
+        ctx.beginPath();
+        for(let i=0;i<particles.length;i++){
+            let p = particles[i];
+            ctx.moveTo(p.x,p.y);
+            ctx.arc(p.x,p.y,p.r,0,Math.PI*2,true);
+        }
+        ctx.fill();
+        update();
+    }
+
+    function update(){
+        for(let i=0;i<particles.length;i++){
+            let p = particles[i];
+            p.y += p.d + 1;
+            if(p.y > canvas.height){
+                p.y = 0;
+                p.x = Math.random()*canvas.width;
+            }
+        }
+    }
+
+    setInterval(draw,33);
+}
+
+</script>
+
+</body>
+</html>
